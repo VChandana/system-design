@@ -5,22 +5,17 @@ import model.LogMessage;
 import sink.Sink;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class Logger {
 
-    private LogLevel configuredLevel;
-    private Sink sink;
+    private List<Sink> sinks;
 
-    public Logger(LogLevel configuredLevel, Sink sink) {
-        this.configuredLevel = configuredLevel;
-        this.sink = sink;
+    public Logger(List<Sink> sinks) {
+        this.sinks = sinks;
     }
 
-    public void log(LogLevel level, String namespace, String content) {
-
-        if (level.ordinal() < configuredLevel.ordinal()) {
-            return;
-        }
+    public void log(LogLevel level, String content, String namespace) {
 
         LogMessage message = new LogMessage(
                 content,
@@ -29,6 +24,9 @@ public class Logger {
                 LocalDateTime.now()
         );
 
-        sink.log(message);
+        for(Sink sink : sinks){
+            sink.log(message);
+        }
+
     }
 }

@@ -1,0 +1,5 @@
+WARN [2026-03-24T21:04:02.742124200] No user found for phone number UserService
+ERROR [2026-03-24T21:04:02.750503800] Order processing failed OrderService
+INFO [2026-03-24T21:04:02.750503800] Empty txnIds Nothing to fetch PaymentService
+WARN [2026-03-24T21:04:02.750503800] No user found for phone number UserService
+ERROR [2026-03-24T21:04:02.750503800] Order processing failed OrderService
